@@ -1,24 +1,14 @@
-import React from "react";
-import StatsCards from "./components/StatsCards";
-import CountrySelector from "./components/CountrySelector";
-import Chart from "./components/Chart";
-import Map from "./components/Map";
+import {useState} from "react";
 import Header from "./Header";
-import "./index.css";
+import Chart from "./components/Chart";
+import RegionComparison from "./components/Map";
+import RegionSelector from "./components/CountrySelector";
+import StatsCards from "./components/StatsCards";
+import {weekly} from "./utils/api";
 
-function App() {
-  return (
-    <div className="container">
-      <Header />
-      <StatsCards />
-      <CountrySelector />
-      <Chart />
-      <Map />
-      <footer>
-        Covid-19 Tracker &copy; {new Date().getFullYear()}
-      </footer>
-    </div>
-  );
+export default function App(){
+  const [region,setRegion]=useState("All");
+  const values=weekly(region);
+  return <main><Header/><RegionSelector region={region} onSelect={setRegion}/>
+    <StatsCards values={values}/><Chart values={values} region={region}/><RegionComparison/></main>;
 }
-
-export default App;

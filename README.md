@@ -1,34 +1,7 @@
-# COVID-19 Dashboard Layout
+# COVID-19 trends · fictional dashboard
 
-A dashboard layout that combines statistic cards, a country selector, a chart area and a map area.
+Compare eight weeks of invented counts across three fictional regions. All values come from src/utils/api.js. There are no live health feeds or medical recommendations.
 
-**React · CSS**
+Run npm ci and npm start on Node 22. Select Central to see a five-case increase. All regions together show 77 cases in week eight, eight fewer than week seven. Expand the comparison table for totals.
 
-## How it works
-
-`src/App.js` composes the interface. The components can be developed independently before connecting a data provider.
-
-## Run locally
-
-Use Node.js 22 and npm from the repository root. Open the local URL printed by the development server.
-
-```powershell
-npm ci
-npm start
-```
-
-## What to check
-
-Open `src/components/StatsCards.js` and compare its placeholder values with the page. Check the layout at narrow and wide screen widths.
-
-## Verification
-
-Run from the project root.
-
-```powershell
-npm run build
-```
-
-## Scope and limitations
-
-The displayed totals are placeholders. They do not represent current or historical health statistics.
+Run npm test -- --watchAll=false --runInBand and npm run build for verification.

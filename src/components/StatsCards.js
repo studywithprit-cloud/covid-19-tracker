@@ -1,13 +1,6 @@
-import React from "react";
-
-function StatsCards() {
-  // Dummy data for demo
-  return (
-    <div>
-      <h2>Stats Cards</h2>
-      <p>Cases: 0 | Recovered: 0 | Deaths: 0</p>
-    </div>
-  );
+import {summary} from "../utils/api";
+export default function StatsCards({values}){
+  const labels = ["Latest week","Weekly change","Eight-week total"];
+  return <dl aria-live="polite">{summary(values).map((v,i)=>
+    <div key={labels[i]}><dt>{labels[i]}</dt><dd>{i===1 && v>0 ? "+" : ""}{v}</dd></div>)}</dl>;
 }
-
-export default StatsCards;
